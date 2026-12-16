@@ -50,6 +50,7 @@ O **Random Forest** teve o melhor desempenho e foi usado para pontuar os novos c
 
 | | |
 |:---|:---|
+| **Natureza** | ⚠️ **dados fictícios**, criados para estudo: não representam clientes reais |
 | **Tamanho** | 100.000 registros × 25 colunas, sem valores ausentes |
 | **Granularidade** | uma linha por cliente **por mês** |
 | **Alvo** | `score_credito`: Poor / Standard / Good |
@@ -70,7 +71,9 @@ O **Random Forest** teve o melhor desempenho e foi usado para pontuar os novos c
 
 </details>
 
-> Os arquivos CSV não estão no repositório.
+> [!NOTE]
+> **Os dados são fictícios** e foram criados para fins de estudo. Nenhuma informação de clientes reais é usada.
+> Os arquivos estão na pasta [`dados/`](dados/).
 
 ## 🔧 Como foi feito
 
@@ -119,15 +122,19 @@ faz parte do trabalho de um cientista de dados:
 git clone https://github.com/wesleydago/analise_score.git
 cd analise_score
 pip install pandas scikit-learn jupyter
+unzip dados/clientes.zip -d .   # o notebook da v1 lê clientes.csv da mesma pasta em que está
+cp dados/novos_clientes.csv .
 jupyter notebook inicial.ipynb
 ```
-
-Coloque `clientes.csv` e `novos_clientes.csv` na mesma pasta do notebook antes de rodar.
 
 ## 📁 Estrutura
 
 ```
 analise_score/
+├── dados/
+│   ├── clientes.zip         # base histórica (fictícia), contém clientes.csv
+│   ├── novos_clientes.csv   # clientes para previsão (fictícios)
+│   └── LEIA-ME.md
 ├── inicial.ipynb   # notebook da versão 1
 ├── LICENSE
 └── README.md
